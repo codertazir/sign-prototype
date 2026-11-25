@@ -36,7 +36,9 @@ const extras = [
 ];
 const branches = ["Nasser Rd", "Western Ring", "Buraidah", "Alrimal", "Hail", "Aljamiah", "Alshawqiah", "Almatal", "Alhamadaniyah", "Obhour"];
 
-const TICKER = "Fresh beef • Crispy chicken • Golden fries • ";
+const navIds = ["menu", "story", "branches"];
+
+const TICKER = "Fresh beef • Crispy chicken • Golden fries • Spicy kick • Melty cheese • Soft buns • Signature sauce • Made to order • ";
 
 /** Fades its children up the first time they scroll into view. */
 function Reveal({
@@ -86,19 +88,55 @@ function Reveal({
   );
 }
 
+const navItems = [
+  { id: "menu", label: "Menu" },
+  { id: "story", label: "Story" },
+  { id: "branches", label: "Branches" },
+];
+
+/** Tracks which page section sits in the middle of the viewport. */
+function useActiveSection(ids: string[]) {
+  const [active, setActive] = useState<string | null>(null);
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+          else if (entry.target.id === ids[0] && entry.boundingClientRect.top > 0) setActive(null);
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [ids]);
+  return active;
+}
+
 function Index() {
+  const active = useActiveSection(navIds);
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-20 border-b-2 border-foreground bg-brand">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
           <a href="#top" className="flex items-center gap-3 transition-transform duration-300 hover:scale-[1.03]">
             <img src="/menu/Sign-Logo.webp" alt="Sign logo" width={44} height={44} className="h-11 w-11 object-contain" />
-            <span className="font-display text-2xl uppercase tracking-wide">Sign Burger</span>
           </a>
           <nav className="hidden gap-6 text-sm font-semibold uppercase sm:flex">
-            <a href="#menu" className="transition-colors duration-200 hover:text-primary">Menu</a>
-            <a href="#story" className="transition-colors duration-200 hover:text-primary">Story</a>
-            <a href="#branches" className="transition-colors duration-200 hover:text-primary">Branches</a>
+            {navItems.map((n) => (
+              <a
+                key={n.id}
+                href={`#${n.id}`}
+                aria-current={active === n.id ? "true" : undefined}
+                className={`nav-link${active === n.id ? " is-active" : ""}`}
+              >
+                {n.label}
+              </a>
+            ))}
           </nav>
           <a href="#branches" className="shrink-0 rounded-full bg-foreground px-4 py-2 text-sm font-bold text-background transition-transform duration-200 hover:-translate-y-0.5">Find us</a>
         </div>
