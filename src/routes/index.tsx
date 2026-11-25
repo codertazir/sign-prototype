@@ -142,8 +142,8 @@ function Index() {
         </div>
       </header>
 
-      <section id="top" className="relative overflow-hidden bg-brand">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-14 md:grid-cols-2 md:py-20">
+      <section id="top" className="relative flex min-h-[calc(100svh-70px)] flex-col overflow-hidden bg-brand">
+        <div className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-8 px-5 py-14 md:grid-cols-2 md:py-20">
           <div>
             <p className="hero-in mb-4 inline-block rounded-full border-2 border-foreground px-3 py-1 text-xs font-bold uppercase">Fresh • Affordable • Riyadh-born</p>
             <h1 className="hero-in font-display text-6xl uppercase leading-[0.9] md:text-8xl" style={{ animationDelay: "90ms" }}>
@@ -160,6 +160,16 @@ function Index() {
             <img src="/menu/3.png" alt="Sign Beef Meal" width={600} height={600} fetchPriority="high" className="float-soft relative mx-auto aspect-square w-full max-w-lg object-contain" />
           </div>
         </div>
+
+        <a
+          href="#menu"
+          className="scroll-hint mx-auto mb-5 flex flex-col items-center gap-1 text-[11px] font-bold uppercase tracking-[0.3em] text-foreground/70 transition-colors duration-300 hover:text-foreground"
+        >
+          <span>Scroll</span>
+          <span aria-hidden="true" className="scroll-hint-arrow text-lg leading-none">
+            ↓
+          </span>
+        </a>
       </section>
 
       <div className="marquee overflow-hidden border-y-2 border-foreground bg-foreground py-3 text-background">

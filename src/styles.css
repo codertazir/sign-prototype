@@ -209,7 +209,14 @@
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 28s linear infinite;
+  animation: marquee 38s linear infinite;
+}
+
+/* On phones the line reads at a glance, so it drifts even more slowly. */
+@media (max-width: 767px) {
+  .marquee-track {
+    animation-duration: 60s;
+  }
 }
 
 .marquee-track p {
@@ -270,6 +277,28 @@
   animation: float-soft 6.5s ease-in-out infinite;
 }
 
+@keyframes scroll-bob {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translateY(-3px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(5px);
+  }
+}
+
+/* The "scroll" hint at the foot of the hero: it arrives with the rest, then bobs. */
+.scroll-hint {
+  animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: 620ms;
+}
+
+.scroll-hint-arrow {
+  animation: scroll-bob 2.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -277,6 +306,8 @@
 
   .marquee-track,
   .hero-in,
+  .scroll-hint,
+  .scroll-hint-arrow,
   .float-soft {
     animation: none;
   }
