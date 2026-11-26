@@ -142,8 +142,8 @@ function Index() {
         </div>
       </header>
 
-      <section id="top" className="relative flex min-h-[calc(100svh-70px)] flex-col overflow-hidden bg-brand">
-        <div className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-8 px-5 py-14 md:grid-cols-2 md:py-20">
+      <section id="top" className="hero-section relative flex min-h-[calc(100svh-70px)] flex-col overflow-hidden bg-brand">
+        <div className="hero-content mx-auto grid w-full max-w-6xl flex-1 items-center gap-8 px-5 py-14 md:grid-cols-2 md:py-20">
           <div>
             <p className="hero-in mb-4 inline-block rounded-full border-2 border-foreground px-3 py-1 text-xs font-bold uppercase">Fresh • Affordable • Riyadh-born</p>
             <h1 className="hero-in font-display text-6xl uppercase leading-[0.9] md:text-8xl" style={{ animationDelay: "90ms" }}>

@@ -299,6 +299,42 @@
   animation: scroll-bob 2.4s ease-in-out infinite;
 }
 
+.hero-content {
+  padding-block: 2rem;
+}
+
+@media (max-width: 767px) {
+  .hero-content {
+    gap: 0.75rem;
+    padding-block: 1.25rem 0.5rem;
+  }
+
+  .hero-content h1 {
+    font-size: 3rem;
+  }
+
+  .hero-content h1 + p {
+    margin-top: 1rem;
+    font-size: 1rem;
+  }
+
+  .hero-content h1 + p + div {
+    margin-top: 1.25rem;
+  }
+
+  .hero-content img {
+    width: auto;
+    height: min(29svh, 18rem);
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .hero-content h1 {
+    font-size: 4.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
