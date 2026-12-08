@@ -221,6 +221,20 @@ function Index() {
         </Reveal>
       </section>
 
+      <nav
+        aria-label="Menu shortcuts"
+        aria-hidden={active !== "menu"}
+        inert={active !== "menu"}
+        data-visible={active === "menu"}
+        className="menu-shortcuts fixed bottom-5 left-1/2 z-30 -translate-x-1/2 sm:hidden"
+      >
+        <div className="flex max-w-[calc(100vw-24px)] items-center gap-1 rounded-full border-2 border-foreground bg-background/95 p-1.5 shadow-[3px_3px_0_var(--foreground)] backdrop-blur-md">
+          <a href="#story" className="whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold uppercase transition-colors duration-200 hover:bg-brand">↓ Skip menu</a>
+          <span aria-hidden="true" className="h-5 w-px bg-foreground/30" />
+          <a href="#top" className="whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold uppercase transition-colors duration-200 hover:bg-brand">↑ Back to top</a>
+        </div>
+      </nav>
+
       <section id="story" className="bg-secondary text-secondary-foreground">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-[1.3fr_1fr]">
           <Reveal>
@@ -281,7 +295,9 @@ function Index() {
 
       <footer className="border-t-2 border-foreground bg-brand">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-sm font-semibold">
-          <span className="font-display text-xl uppercase">Sign Burger</span>
+          <a href="#top" aria-label="Back to top" className="transition-transform duration-300 hover:scale-[1.03]">
+            <img src="/menu/Sign-Logo.webp" alt="Sign logo" width={44} height={44} loading="lazy" className="h-11 w-11 object-contain" />
+          </a>
           <span>© {new Date().getFullYear()} Sign. All rights reserved.</span>
         </div>
       </footer>
